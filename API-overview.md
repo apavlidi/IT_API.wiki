@@ -32,7 +32,20 @@ Returns all the [Announcements](#announcement) in an array.
 
 Returns public [Announcements](#announcement) in an array.
 
+#### Insert new announcement:
 
+    POST /announcements
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `title` | The title of the announcement in Greek                             | yes        |
+| `titleEn`         | The title of the announcement in English                                      | yes        |
+| `text`       | The content of the announcement in Greek      | yes        |
+| `textEn`       | The content of the announcement in English | yes        |
+| `about`       | The id of the category that belongs                                      | yes        |
+| `publisher` | The info of the publisher     | no        |
 
 ## Entities
 
