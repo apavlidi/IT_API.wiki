@@ -4,9 +4,11 @@
 - [Methods](#methods)
   - [Announcements](#announcements)
   - [Categories](#categories)
+  - [Files](#files)
 - [Entities](#entities)
   - [Announcement](#announcement)
   - [Category](#category)
+  - [File](#file)
 
 
 ## Notes
@@ -67,6 +69,7 @@ Form data:
 | `textEn`       | The content of the announcement in English | yes        |
 | `about`       | The id of the category that belongs                                      | yes        |
 | `publisher` | The info of the publisher     | no        |
+| `uploads` | The files uploaded to the announcement     | no        |
 
 > **Note:** Only professors can access this.
 
@@ -84,6 +87,7 @@ Form data:
 | `textEn`       | The content of the announcement in English | no        |
 | `about`       | The id of the category that belongs                                      | no        |
 | `publisher` | The info of the publisher     | no        |
+| `uploadsEdit` | The files uploaded to the announcement     | no        |
 
 > **Note:** Only the creator of the announcement can edit the announcement.
 
@@ -162,6 +166,33 @@ Form data:
 
 > **Note:** Only the creator of the cateogry can delete the category.
 
+### Files
+
+**Note:** Files that are not public needs authentication
+
+#### Download a file:
+
+    GET /files/:fileId
+
+Returns the [File](#file) data.
+
+#### Download all files attatched to announcement:
+
+    GET /files/:announcementId/downloadAll
+
+Returns a zip of [Files](#file).
+
+#### View a file:
+
+    GET /files/:fileId/view
+
+Returns the [File](#file) data.
+
+#### Delete a file:
+
+    DELETE /files/:fileId
+
+> **Note:** Only the owner of the announcement can delete the file.
 
 ## Entities
 
@@ -177,7 +208,7 @@ Form data:
 | `textEn`                 | The content of the announcement in English
 | `publisher`             | The info of the publisher                                                  
 | `date`        | The date that the announcement has been created                                          
-| `attachments`        | The files attatched to the announcement                            
+| `attachments`        | An array of [Files](#file)`id attatched to the announcement                            
 
 ### Category
 
@@ -187,4 +218,14 @@ Form data:
 | `name`               | The name of the category in Greek                                                       
 | `nameEn`                   | The name of the category in English                 
 | `public`           | Represents if the category is public                                                       
+
+### File
+
+| Attribute                | Description                                                                        
+| ------------------------ | ---------------------------------------------------------------------------------- 
+| `_id`                     | The ID of the file                                                              
+| `name`               | The name of file                                                      
+| `contentType`                   | The mimetype of the file                 
+| `data`           | The content of the file                                                      
+| `_announcement`           | The id of the announcement that the file is attatched to                                                     
 
