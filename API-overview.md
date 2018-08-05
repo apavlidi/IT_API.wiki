@@ -8,12 +8,19 @@
 
 
 ## Notes
-Some notes here,maybe about the format of the query
+Methods except `GET` returns status codes:
+- 200 on success
+- 404 on not found error
+- 401 on authentication error
+- 500 on method error
+
 
 
 ## Methods
 
 ### Announcements
+
+**Note:** Announcements that are not public needs authentication
 #### Fetching an Announcement:
 
     GET /announcements/:id
@@ -24,15 +31,15 @@ Returns an [Announcement](#announcement).
 
     GET /announcements
 
-Returns all the [Announcements](#announcement) in an array.
+Returns an array of all the [Announcements](#announcement).
 
 #### Fetching public Announcements:
 
     GET /announcements/public
 
-Returns public [Announcements](#announcement) in an array.
+Returns an array of all public [Announcements](#announcement).
 
-#### Insert new announcement:
+#### Insert new announcement: 
 
     POST /announcements
 
@@ -46,6 +53,31 @@ Form data:
 | `textEn`       | The content of the announcement in English | yes        |
 | `about`       | The id of the category that belongs                                      | yes        |
 | `publisher` | The info of the publisher     | no        |
+
+> **Note:** Only professors can access this.
+
+#### Update an announcement:
+
+    PATCH /announcements/:id
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `title` | The title of the announcement in Greek                             | yes        |
+| `titleEn`         | The title of the announcement in English                                      | no        |
+| `text`       | The content of the announcement in Greek      | no        |
+| `textEn`       | The content of the announcement in English | no        |
+| `about`       | The id of the category that belongs                                      | no        |
+| `publisher` | The info of the publisher     | no        |
+
+> **Note:** Only professors can access this and can edit only if he is the owner of the announcement
+
+#### Delete an announcement:
+
+    DELETE /announcements/:id
+
+> **Note:** Only professors can access this and can delete only if he is the owner of the announcement
 
 ## Entities
 
