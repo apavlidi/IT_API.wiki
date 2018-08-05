@@ -8,7 +8,7 @@
 
 
 ## Notes
-Some notes here
+Some notes here,maybe about the format of the query
 
 
 ## Methods
