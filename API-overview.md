@@ -18,7 +18,13 @@ Some notes here,maybe about the format of the query
 
     GET /announcements/:id
 
-Returns an [Announcement](#Announcement).
+Returns an [Announcement](#announcement).
+
+#### Fetching all Announcements:
+
+    GET /announcements
+
+Returns all the [Announcements](#announcement) in an array.
 
 
 ## Entities
