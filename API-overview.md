@@ -1,6 +1,6 @@
 ## Contents
 
- [Notes](#notes)
+- [Notes](#notes)
 - [Methods](#methods)
   - [Announcements](#announcements)
 - [Entities](#entities)
@@ -33,7 +33,19 @@ Returns an [Announcement](#announcement).
 
 Returns an array of all the [Announcements](#announcement).
 
-#### Fetching public Announcements:
+#### Fetching public announcements for rss:
+
+    GET /announcements/feed/:type/:categoryIDs
+
+| Field             | Description                                                         | Required   |
+| ----------------- | ------------------------------------------------------------------- | ---------- |
+| `type`          | The format of the response.Valid values: `json`,`rss`,`atom`          | yes        |
+| `categoryIDs`        |The categories of the announcements,seperated by comma       | no        |
+
+> **Note:** If categories IDs are not public then you need authentication.
+
+
+#### Fetching public announcements:
 
     GET /announcements/public
 
