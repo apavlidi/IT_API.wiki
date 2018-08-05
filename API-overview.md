@@ -26,6 +26,13 @@ Returns an [Announcement](#announcement).
 
 Returns all the [Announcements](#announcement) in an array.
 
+#### Fetching public Announcements:
+
+    GET /announcements/public
+
+Returns public [Announcements](#announcement) in an array.
+
+
 
 ## Entities
 
