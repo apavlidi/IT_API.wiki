@@ -3,8 +3,10 @@
 - [Notes](#notes)
 - [Methods](#methods)
   - [Announcements](#announcements)
+  - [Categories](#categories)
 - [Entities](#entities)
   - [Announcement](#announcement)
+  - [Category](#category)
 
 
 ## Notes
@@ -83,13 +85,83 @@ Form data:
 | `about`       | The id of the category that belongs                                      | no        |
 | `publisher` | The info of the publisher     | no        |
 
-> **Note:** Only professors can access this and can edit only if he is the owner of the announcement
+> **Note:** Only the creator of the announcement can edit the announcement.
 
 #### Delete an announcement:
 
     DELETE /announcements/:id
 
-> **Note:** Only professors can access this and can delete only if he is the owner of the announcement
+> **Note:** Only the creator of the announcement can delete the announcement.
+
+### Categories
+
+**Note:** Categories that are not public needs authentication
+
+#### Fetching all categories:
+
+    GET /categories/
+
+Returns an array of all [Categories](#category).
+
+#### Fetching all public categories:
+
+    GET /categories/public
+
+Returns an array of all public [Categories](#category).
+
+#### Fetching all categories registration info:
+
+    GET /categories/isRegistered
+
+Returns all the categories`id with a boolean attribute that represents if registered.  
+> **Note:** Only authenticated users can access this
+
+
+#### Update registration to categories:
+
+    PUT /categories/register
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `categoriesRegistered` | An array of categories`id that are registered                          | yes        |
+| `categoriesNotRegistered` | An array of categories`id that are not registered                            | yes        |
+
+#### Insert new category: 
+
+    POST /categories
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `CategoryTitle` | The title of the category                             | yes        |
+| `publicCategory`         | A boolean that represents if category is public                                     | yes        |
+| `wid`       | The content of the announcement in Greek      | no        |
+
+> **Note:** Only professors can access this.
+
+#### Update a category: 
+
+    POST /categories/:id
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `CategoryTitle` | The title of the category                             | yes        |
+| `publicCategory`         | A boolean that represents if category is public                                     | yes        |
+| `wid`       | The content of the announcement in Greek      | no        |
+
+> **Note:** Only the creator of the category can update the category.
+
+#### Delete a category:
+
+    DELETE /categories/:id
+
+> **Note:** Only the creator of the cateogry can delete the category.
+
 
 ## Entities
 
@@ -106,3 +178,13 @@ Form data:
 | `publisher`             | The info of the publisher                                                  
 | `date`        | The date that the announcement has been created                                          
 | `attachments`        | The files attatched to the announcement                            
+
+### Category
+
+| Attribute                | Description                                                                        
+| ------------------------ | ---------------------------------------------------------------------------------- 
+| `_id`                     | The ID of the category                                                              
+| `name`               | The name of the category in Greek                                                       
+| `nameEn`                   | The name of the category in English                 
+| `public`           | Represents if the category is public                                                       
+
