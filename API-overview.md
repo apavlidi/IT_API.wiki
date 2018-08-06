@@ -5,11 +5,16 @@
   - [Announcements](#announcements)
   - [Categories](#categories)
   - [Files](#files)
+  - [Profile](#profile)
+  - [Noty](#noty)
+  - [Users](#users)
+
 - [Entities](#entities)
   - [Announcement](#announcement)
   - [Category](#category)
   - [File](#file)
-
+  - [Noty](#notyentity)
+  - [User](#user)
 
 ## Notes
 Methods except `GET` returns status codes:
@@ -194,6 +199,143 @@ Returns the [File](#file) data.
 
 > **Note:** Only the owner of the announcement can delete the file.
 
+### Profile
+
+#### Fetching the Profile:
+
+    GET /profile
+
+Returns the data of the [Profile](#user).
+
+#### Update the profile:
+
+    PATCH /profile
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `displayName;lang-el` | The name displayed to others                          | no        |
+| `labeledURI` | The website of the user                            | no        |
+| `telephoneNumber` | The phone number of the user                            | no        |
+| `secondarymail` | The secondary mail of the user                            | no        |
+| `description;lang-el` | The description of the user in Greek                      | no        |
+| `description` | The description of the user in English                            | no        |
+| `scientificField` | The fields that the user is interested                            | no        |
+| `facebook` | The url of the user`s facebook                          | no        |
+| `twitter` | The url of the user`s twitter                            | no        |
+| `github` | The url of the user`s github                            | no        |
+| `googlePlus` | The url of the user`s googlePlus                             | no        |
+| `linkedIn` | The url of the user`s linkedIn                            | no        |
+| `socialMediaExtra` | An array of elements with two values that represent the name of the social media and a url                           | no        |
+
+#### Delete the profile photo:
+
+    DELETE /profile/photo
+
+### Noty
+
+#### Fetching a Noty:
+
+    GET /noty
+
+Query data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `fp` | The signature of the browser                            | yes        |
+
+Returns a [Noty](#notyentity).
+
+#### Enable a Noty:
+
+    PATCH /noty
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `auth` | ----                            | yes        |
+| `browserFp` | The signature of the browser                            | yes        |
+| `endpoint` | ----                             | yes        |
+| `p256dh` | ----                             | yes        |
+
+#### Disable a Noty:
+
+    DELETE /noty
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `browserFp` | The signature of the browser                            | no        |
+| `all` | Represents if should disable all noties                            | no        |
+
+### Users
+
+#### Change password:
+
+    POST /user/chpw
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `oldPassword` | The old password                            | yes        |
+| `newPassword` | The new password                            | yes       |
+
+#### Change mail:
+
+    POST /user/chmail
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `newMail` | The new mail                            | yes        |
+
+#### Send a token in mail for resetting password:
+
+    POST /user/reset
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `mail` | The mail of the user                            | yes        |
+| `username` | The username of the user                            | yes        |
+
+#### Reset password with token:
+
+    POST /user/reset/token
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `token` | The token retrieved by email                            | yes        |
+| `newPassword` | The new password                            | yes        |
+| `newPasswordVerify` | The new password (for verification reason)                          | yes        |
+
+#### Fetching a Noty:
+
+    GET /user/vcard/:uid
+
+Param data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `uid` | The uid of the user                            | yes        |
+
+Returns a vCard of the user
+
+#### Fetching users:
+
+    GET /user
+
+Returns an array of all [Users](#user) (By default it only returns staff members)
+
+
 ## Entities
 
 
@@ -229,3 +371,45 @@ Returns the [File](#file) data.
 | `data`           | The content of the file                                                      
 | `_announcement`           | The id of the announcement that the file is attatched to                                                     
 
+### User
+
+| Attribute                | Description                                                                        
+| ------------------------ | ---------------------------------------------------------------------------------- 
+| `am`                     | The am of the user                                                              
+| `cn`               | The fullname in english                                                      
+| `cn;lang-el`                   | The fullname in Greek                 
+| `description`           | The description of the user in English                                                      
+| `description;lang-el`           | The description of the user in Greek                                                     
+| `displayName`           | The name that is shown to others in English                                               
+| `displayName;lang-el`           | The name that is shown to others in Greek                                                       
+| `eduPersonAffiliation`           | The type of the user             
+| `eduPersonEntitlement`           | The            
+| `eduPersonPrimaryAffiliation`           | The category that the user belongs            
+| `fathersname`           | The name of the father in English
+| `fathersname;lang-el`           | The name of the father in Greek           
+| `givenName`           | The name of the user in English     
+| `givenName;lang-el`           | The name of the user in Greek         
+| `labeledURI`           | The website of the user  
+| `mail`           | The mail of the user
+| `pwdChangedTime`           | The date of the last password change  
+| `regsem`           | The semester of the user that has been registered
+| `regyear`           | The year that the user has been registered
+| `secondarymail`           | The secondary email of the user  
+| `sem`           | The current semester of the user  
+| `sn`           | The surname of the user in English  
+| `sn;lang-el`           | The surname of the user in Greek
+| `telephoneNumber`           | The telephone number of the user  
+| `title`           | The title of the user in English
+| `title;lang-el`           | The title of the user in Greek                 
+| `profilePhoto`           | The profile photo of the user                 
+| `socialMedia`           | The social media of the user                 
+
+### NotyEntity
+
+| Attribute                | Description                                                                        
+| ------------------------ | ---------------------------------------------------------------------------------- 
+| `_id`           | The id of the noty                                                     
+| `auth`                     | --                                                              
+| `browserFp`               | The signature of the browser                                                      
+| `endpoint`                   | ---                 
+| `p256dh`           | ---                                                      
