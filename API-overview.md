@@ -8,6 +8,7 @@
   - [Profile](#profile)
   - [Noty](#noty)
   - [Users](#users)
+  - [Groups](#groups)
 
 - [Entities](#entities)
   - [Announcement](#announcement)
@@ -15,6 +16,7 @@
   - [File](#file)
   - [Noty](#notyentity)
   - [User](#user)
+  - [Group](#group)
 
 ## Notes
 Methods except `GET` returns status codes:
@@ -335,6 +337,40 @@ Returns a vCard of the user
 
 Returns an array of all [Users](#user) (By default it only returns staff members)
 
+### Groups
+
+#### Fetching all Groups:
+
+    GET /groups/:id
+
+Param data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `id` | The id of the group                            | no        |
+
+Returns an [Group](#group).
+
+#### Instert a new Group:
+
+    POST /groups
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `cn` | The name of the group                          | yes        |
+
+#### Delete a Group:
+
+    DELETE /groups
+
+Form data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `dn` | The path of the group                          | yes        |
+
 
 ## Entities
 
@@ -413,3 +449,12 @@ Returns an array of all [Users](#user) (By default it only returns staff members
 | `browserFp`               | The signature of the browser                                                      
 | `endpoint`                   | ---                 
 | `p256dh`           | ---                                                      
+
+### Group
+
+| Attribute                | Description                                                                        
+| ------------------------ | ---------------------------------------------------------------------------------- 
+| `cn`                     | The name of the group                                                              
+| `dn`               | The path of the group                                                       
+| `gidNumber`                   | The group Id                 
+| `objectClass`           | The object classes that the group belongs                                                       
