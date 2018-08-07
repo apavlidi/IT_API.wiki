@@ -31,20 +31,22 @@ Methods except `GET` returns status codes:
 
 ### Announcements
 
-**Note:** Announcements that are not public needs authentication
 #### Fetching an Announcement:
+###### Auth required : If the announcement is not public it requires authentication <br/> Permission required : Student member or above.
 
     GET /announcements/:id
 
 Returns an [Announcement](#announcement).
 
 #### Fetching all Announcements:
+###### Auth required : Yes <br/> Permission required : Student member or above.
 
     GET /announcements
 
 Returns an array of all the [Announcements](#announcement).
 
 #### Fetching public announcements for rss:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     GET /announcements/feed/:type/:categoryIDs
 
@@ -53,16 +55,16 @@ Returns an array of all the [Announcements](#announcement).
 | `type`          | The format of the response.Valid values: `json`,`rss`,`atom`          | yes        |
 | `categoryIDs`        |The categories of the announcements,seperated by comma       | no        |
 
-> **Note:** If categories IDs are not public then you need authentication.
-
 
 #### Fetching public announcements:
+###### Auth required : No
 
     GET /announcements/public
 
 Returns an array of all public [Announcements](#announcement).
 
 #### Insert new announcement: 
+###### Auth required : Yes <br/> Permission required : Staff member or above
 
     POST /announcements
 
@@ -81,6 +83,7 @@ Form data:
 > **Note:** Only professors can access this.
 
 #### Update an announcement:
+###### Auth required : Yes  <br/> Permission required : Staff member or above.
 
     PATCH /announcements/:id
 
