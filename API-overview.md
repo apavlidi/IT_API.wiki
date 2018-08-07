@@ -19,6 +19,8 @@
   - [Group](#group)
 
 ## Notes
+Some `GET` methods support pagination,filtering,sorting, and selecting.To achieve using these features you can look at these examples [below](#examples).
+
 Methods except `GET` returns status codes:
 - 200 on success
 - 404 on not found error
@@ -484,3 +486,50 @@ Form data:
 | `dn`               | The path of the group                                                       
 | `gidNumber`                   | The group Id                 
 | `objectClass`           | The object classes that the group belongs                                                       
+
+## Examples
+
+#### Filtering
+
+Lets say you want to filter the results by searching the text that contains the string "123".
+
+    GET /example?q={"text":"123"}
+
+Lets say you want to filter the results by searching the text that contains the string "123" and the title that contains the string "hello"
+
+    GET /example?q={"text":"123","title":"hello"}
+
+
+#### Sorting
+
+Lets say you want to order the results by ordering the title descending.
+
+    GET /example?sort=-title
+
+Lets say you want to order the results by ordering the title ascending.
+
+    GET /example?sort=title
+
+#### Pagination
+
+Lets say you want to limit the results by 5 entries.
+
+    GET /example?pageSize=5
+
+Lets say you want the next page of the results after limiting it by 5 entries.
+
+    GET /example?pageSize=5&page=2
+	
+#### Selecting
+
+Here you retrieve specificly only the title and the text of the results`s objects
+
+    GET /example?fields=title,text
+ 
+#### All together
+
+Here you retrieve only the objects that have the string "123" in the text field.For those objcets only the fields "title" and "text" is returned sorted by title descending.The results is limited by 5 entries and you only retrieve the second page.
+
+    GET /example?fields=title,text&q={"text":"123"}&pageSize=5&page=2&sort=title
+ 
+ 
