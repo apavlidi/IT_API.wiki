@@ -32,7 +32,7 @@ Methods except `GET` returns status codes:
 ### Announcements
 
 #### Fetching an Announcement:
-###### Auth required : If the announcement is not public it requires authentication otherwise Student permission is required.
+###### Auth required : If the announcement is not public it requires authentication otherwise Student permission is required. <br/> Supports: Pagination, Filtering, Sorting, Selecting
 
     GET /announcements/:id
 
