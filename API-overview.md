@@ -215,12 +215,14 @@ Returns the [File](#file) data.
 ### Profile
 
 #### Fetching the Profile:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     GET /profile
 
 Returns the data of the [Profile](#user).
 
 #### Update the profile:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     PATCH /profile
 
@@ -243,12 +245,14 @@ Form data:
 | `socialMediaExtra` | An array of elements with two values that represent the name of the social media and a url                           | no        |
 
 #### Delete the profile photo:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     DELETE /profile/photo
 
 ### Noty
 
 #### Fetching a Noty:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     GET /noty
 
@@ -261,6 +265,7 @@ Query data:
 Returns a [Noty](#notyentity).
 
 #### Enable a Noty:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     PATCH /noty
 
@@ -274,6 +279,7 @@ Form data:
 | `p256dh` | ----                             | yes        |
 
 #### Disable a Noty:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     DELETE /noty
 
@@ -287,6 +293,7 @@ Form data:
 ### Users
 
 #### Change password:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     POST /user/chpw
 
@@ -298,6 +305,7 @@ Form data:
 | `newPassword` | The new password                            | yes       |
 
 #### Change mail:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     POST /user/chmail
 
@@ -308,6 +316,7 @@ Form data:
 | `newMail` | The new mail                            | yes        |
 
 #### Send a token in mail for resetting password:
+###### Auth required : No
 
     POST /user/reset
 
@@ -319,6 +328,7 @@ Form data:
 | `username` | The username of the user                            | yes        |
 
 #### Reset password with token:
+###### Auth required : No
 
     POST /user/reset/token
 
@@ -330,7 +340,8 @@ Form data:
 | `newPassword` | The new password                            | yes        |
 | `newPasswordVerify` | The new password (for verification reason)                          | yes        |
 
-#### Fetching a Noty:
+#### Fetching a vCard of the User:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     GET /user/vcard/:uid
 
@@ -343,6 +354,7 @@ Param data:
 Returns a vCard of the user
 
 #### Fetching users:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     GET /user
 
@@ -351,6 +363,7 @@ Returns an array of all [Users](#user) (By default it only returns staff members
 ### Groups
 
 #### Fetching all Groups:
+###### Auth required : Yes <br/> Permission required : Student member or above
 
     GET /groups/:id
 
@@ -361,6 +374,7 @@ Param data:
 | `id` | The id of the group                            | no        |
 
 Returns an [Group](#group).
+###### Auth required : Yes <br/> Permission required : Staff member or above
 
 #### Instert a new Group:
 
@@ -373,6 +387,7 @@ Form data:
 | `cn` | The name of the group                          | yes        |
 
 #### Delete a Group:
+###### Auth required : Yes <br/> Permission required : Staff member or above
 
     DELETE /groups
 
