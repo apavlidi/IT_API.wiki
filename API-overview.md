@@ -102,6 +102,7 @@ Form data:
 > **Note:** Only the creator of the announcement can edit the announcement.
 
 #### Delete an announcement:
+###### Auth required : Yes <br/> Permission required : Staff member or above.
 
     DELETE /announcements/:id
 
@@ -109,21 +110,22 @@ Form data:
 
 ### Categories
 
-**Note:** Categories that are not public needs authentication
-
 #### Fetching all categories:
+###### Auth required : Yes <br/> Permission required : Student member or above.
 
     GET /categories/
 
 Returns an array of all [Categories](#category).
 
 #### Fetching all public categories:
+###### Auth required : No
 
     GET /categories/public
 
 Returns an array of all public [Categories](#category).
 
 #### Fetching all categories registration info:
+###### Auth required : Yes <br/> Permission required : Student member or above.
 
     GET /categories/isRegistered
 
@@ -132,6 +134,7 @@ Returns all the categories`id with a boolean attribute that represents if regist
 
 
 #### Update registration to categories:
+###### Auth required : Yes <br/> Permission required : Student member or above.
 
     PUT /categories/register
 
@@ -143,6 +146,7 @@ Form data:
 | `categoriesNotRegistered` | An array of categories`id that are not registered                            | yes        |
 
 #### Insert new category: 
+###### Auth required : Yes <br/> Permission required : Staff member or above.
 
     POST /categories
 
@@ -154,9 +158,8 @@ Form data:
 | `publicCategory`         | A boolean that represents if category is public                                     | yes        |
 | `wid`       | The content of the announcement in Greek      | no        |
 
-> **Note:** Only professors can access this.
-
 #### Update a category: 
+###### Auth required : Yes <br/> Permission required : Staff member or above.
 
     POST /categories/:id
 
@@ -171,6 +174,7 @@ Form data:
 > **Note:** Only the creator of the category can update the category.
 
 #### Delete a category:
+###### Auth required : Yes <br/> Permission required : Staff member or above.
 
     DELETE /categories/:id
 
@@ -181,24 +185,28 @@ Form data:
 **Note:** Files that are not public needs authentication
 
 #### Download a file:
+###### Auth required : If the file is public then it requires no authentication otherwise Student permission is required.
 
     GET /files/:fileId
 
 Returns the [File](#file) data.
 
 #### Download all files attatched to announcement:
+###### Auth required : If the files are public then it requires no authentication otherwise Student permission is required.
 
     GET /files/:announcementId/downloadAll
 
 Returns a zip of [Files](#file).
 
 #### View a file:
+###### Auth required : If the files are public then it requires no authentication otherwise Student permission is required.
 
     GET /files/:fileId/view
 
 Returns the [File](#file) data.
 
 #### Delete a file:
+###### Auth required : Yes <br/> Permission required : Staff member or above.
 
     DELETE /files/:fileId
 
