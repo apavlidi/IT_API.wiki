@@ -34,8 +34,8 @@ Methods except `GET` returns status codes:
 - 200 on success
 - 404 on not found error
 - 401 on authentication error
+- 400 on token error
 - 500 on method error
-
 
 
 ## Methods
