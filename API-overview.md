@@ -43,14 +43,14 @@ Methods except `GET` returns status codes:
 ### Announcements
 
 #### Fetching an Announcement:
-###### Auth required : If the announcement is not public it requires authentication otherwise Student permission is required. <br/> Supports: Pagination, Filtering, Sorting, Selecting
+###### Auth required : If the announcement is not public it requires authentication otherwise Student permission is required. <br/> Supports: Selecting
 
     GET /announcements/:id
 
 Returns an [Announcement](#announcement).
 
 #### Fetching all Announcements:
-###### Auth required : Yes <br/> Permission required : Student member or above.
+###### Auth required : Yes <br/> Permission required : Student member or above. <br/> Supports: Pagination, Filtering, Sorting, Selecting
 
     GET /announcements
 
@@ -68,7 +68,7 @@ Returns an array of all the [Announcements](#announcement).
 
 
 #### Fetching public announcements:
-###### Auth required : No
+###### Auth required : No <br/> Supports: Pagination, Filtering, Sorting, Selecting
 
     GET /announcements/public
 
@@ -122,21 +122,21 @@ Form data:
 ### Categories
 
 #### Fetching all categories:
-###### Auth required : Yes <br/> Permission required : Student member or above.
+###### Auth required : Yes <br/> Permission required : Student member or above. <br/> Supports: Pagination, Filtering, Sorting, Selecting
 
     GET /categories/
 
 Returns an array of all [Categories](#category).
 
 #### Fetching all public categories:
-###### Auth required : No
+###### Auth required : No <br/> Supports: Pagination, Filtering, Sorting, Selecting
 
     GET /categories/public
 
 Returns an array of all public [Categories](#category).
 
 #### Fetching all categories registration info:
-###### Auth required : Yes <br/> Permission required : Student member or above.
+###### Auth required : Yes <br/> Permission required : Student member or above. <br/> Supports: Pagination,  Sorting
 
     GET /categories/isRegistered
 
@@ -226,7 +226,7 @@ Returns the [File](#file) data.
 ### Profile
 
 #### Fetching the Profile:
-###### Auth required : Yes <br/> Permission required : Student member or above
+###### Auth required : Yes <br/> Permission required : Student member or above 
 
     GET /profile
 
@@ -365,7 +365,7 @@ Param data:
 Returns a vCard of the user
 
 #### Fetching users:
-###### Auth required : Yes <br/> Permission required : Student member or above
+###### Auth required : Yes <br/> Permission required : Student member or above <br/> Supports: Filtering, Sorting, Selecting
 
     GET /user
 
