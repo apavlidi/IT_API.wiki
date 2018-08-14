@@ -70,3 +70,7 @@ Services : 4000
 * getServiceStatus: 4000 - 4010
 * sshChangeStatusUsers: 4011 - 4020
 * sshChangeStatusAetos: 4021 - 4030
+
+Notifications : 5000
+* getNotificationsUser: 5000 - 5010
+* readNotificationsUser: 5011 - 5020
