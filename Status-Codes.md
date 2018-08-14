@@ -66,3 +66,7 @@ Ldap : 3000
 * sendActivationMail: 3411 - 3420
 * importUpdateUsers: 3421 - 3450
 
+Services : 4000
+* getServiceStatus: 4000 - 4010
+* sshChangeStatusUsers: 4011 - 4020
+* sshChangeStatusAetos: 4021 - 4030
