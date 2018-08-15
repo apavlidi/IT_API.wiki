@@ -1,5 +1,5 @@
 ## Open Development
-All work on ΙΤ_ΑΠΙ happens directly on GitHub. Both core team members and external contributors send pull requests which go through the same review process.
+All work on IT_API happens directly on GitHub. Both core team members and external contributors send pull requests which go through the same review process. We basically use the [GitHub Flow](https://guides.github.com/introduction/flow/).
 
 ## Bugs
 
