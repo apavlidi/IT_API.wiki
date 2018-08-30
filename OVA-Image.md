@@ -7,10 +7,12 @@ The image files is running Debian 9.5 64-bit.
 Default user login is `dev/dev`. Root password is `itteithedev`.
 ### MongoDB: 
 User: `root`
+
 Password: `itteithedev`
 
 ### LDAP:
 User: `cn=admin,dc=it,dc=teithe,dc=gr`
+
 Password: `itteithedev`
 
 
