@@ -4,3 +4,15 @@ In order to run this project, a MonogoDB and LDAP database is required. Setting 
 
 The image files is running Debian 9.5 64-bit.
 Default user login is `dev/dev`. Root password is `itteithedev`.
+
+[Download .ova](https://users.it.teithe.gr/~kvisnia/it-api.ova)
+
+# Installation / Deploy
+
+A hypervisor is needed (VMWare, VirtualBox) in order to run the virtual appliance.
+
+## Network setup
+
+By default, the network interface is set to bridge mode and the virtual machine will automatically receive an IP address from the local DHCP server if any.
+
+You can also set a static IP or any other config that fit you set up.
