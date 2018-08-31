@@ -8,10 +8,9 @@
 {
   "userId": "000",
   "scope": [
-    "id",
-    "cn",
-    "uid",
-    "eduPersonScopedAffiliation"
+    "ldap",
+    "announcements",
+    "edit_announcements"
   ],
   "hash": "22cn9s6lojdftra9o2dm",
   "iat": 1530628896,
@@ -23,6 +22,8 @@
 ```
 
 **userId**: User id.
+
+Default admin user `admin` with ID: `3000`.
 
 **scope**: Scope needed to the route.
 
