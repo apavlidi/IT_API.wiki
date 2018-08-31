@@ -24,7 +24,7 @@
 Some `GET` methods support pagination,filtering,sorting, and selecting.To achieve using these features you can look at these examples [below](#examples).
 
 ###### Permissions
-Student has the lowest permission.Staff has the second lowest permission.Above permissions is granted to specific users of the system.In order to retrieve permission to the system you can contact us.
+Student has the lowest permission.Staff has the second lowest permission.Above permissions is granted to specific users of the system.
 
 ###### Contribute
 If you find any error or any malfunction on the system please report it, or make a pull request to fix it.
