@@ -16,7 +16,12 @@ To help you get your feet wet and get you familiar with our contribution process
 If you decide to fix an issue, please be sure to check the comment thread in case somebody is already working on a fix. If nobody is working on it at the moment, please leave a comment stating that you intend to work on it so other people don’t accidentally duplicate your effort.
 
 ## Sending a Pull Request
+**Before submitting a pull request**, please make sure the following is done:
+*  Run: `npm run standard` in the repository root.<br/>
+  If there are errors on code style try to fix them with `npm run standardFix`. If there are still errors try to fix them manually
+
 The core team is monitoring for pull requests. We will review your pull request and either merge it, request changes to it, or close it with an explanation
+
 
 ## Contribution Prerequisites
 * You have Node installed at v8.0.0+ and npm at v6.3.0+.
