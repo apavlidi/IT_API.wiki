@@ -6,7 +6,7 @@
 
 ```
 {
-  "userId": "000",
+  "userId": "3000",
   "scope": [
     "ldap",
     "announcements",
