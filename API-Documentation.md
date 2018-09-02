@@ -241,7 +241,7 @@ Form data:
 
 | Field          | Description                                                       | Required   |
 | -------------- | ----------------------------------------------------------------- | ---------- |
-| `CategoryTitle` | The title of the category                             | yes        |
+| `categoryTitle` | The title of the category                             | yes        |
 | `publicCategory`         | A boolean that represents if a category is public                                     | yes        |
 | `wid`       | The content of the announcement in Greek      | no        |
 
