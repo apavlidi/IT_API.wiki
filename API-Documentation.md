@@ -440,12 +440,12 @@ Param data:
 
 Returns a vCard of the user
 
-#### Fetching users:
-###### Auth required : Yes <br/> Permission required : Student member or above <br/> Supports: Filtering, Sorting, Selecting
+#### Fetching users public info:
+###### Auth required : NO <br/> Supports: Filtering, Sorting, Selecting
 
     GET /user
 
-Returns an array of all [Users](#user) (By default it only returns staff members)
+Returns an array of all [Users](#user) public info (By default it only returns staff members)
 
 ### Groups
 
