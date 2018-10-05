@@ -534,8 +534,7 @@ Form data:
 | `eduPersonAffiliation`           | The type of the user, 'staff' or 'student'      
 | `eduPersonScopedAffiliation`     | Users permissions. 1-> Student, 2->  Professor, 3-> Secretary, 5-> Users Admin, 9-> Admin
 | `eduPersonEntitlement`           | The users field of interest         
-| `eduPersonPrimaryAffiliation`           | The category that the user belongs. If eduPersonAffiliation = staff then
-this field can take the following values: 'prof' ->  Professor, 'associate' ->  Associate Professor, 'assistant' ->  Assistant Professor, 'lecturer' -> Laboratory Professor, 'tech_staff'  -> Laboratory Associate, 'ept' -> ΕΤΠ,  'admin' -> Secretary, 'scientific_staff' -> Adjunct Professor, 'edip_staff' -> Laboratory Teaching Staff. If eduPersonAffiliation = student then this field can take the following values: 'it' -> Undergraduate Student, 'ait' -> Postgraduate Student. 
+| `eduPersonPrimaryAffiliation`           | The category that the user belongs. If eduPersonAffiliation = staff then this field can take the following values: 'prof' ->  Professor, 'associate' ->  Associate Professor, 'assistant' ->  Assistant Professor, 'lecturer' -> Laboratory Professor, 'tech_staff'  -> Laboratory Associate, 'ept' -> ΕΤΠ,  'admin' -> Secretary, 'scientific_staff' -> Adjunct Professor, 'edip_staff' -> Laboratory Teaching Staff. If eduPersonAffiliation = student then this field can take the following values: 'it' -> Undergraduate Student, 'ait' -> Postgraduate Student. 
 | `fathersname`           | The name of the father in English
 | `fathersname;lang-el`           | The name of the father in Greek           
 | `givenName`           | The name of the user in English     
