@@ -531,8 +531,9 @@ Form data:
 | `description;lang-el`           | The description of the user in Greek                                                     
 | `displayName`           | The name that is shown to others in English                                               
 | `displayName;lang-el`           | The name that is shown to others in Greek                                                       
-| `eduPersonAffiliation`           | The type of the user             
-| `eduPersonEntitlement`           | The            
+| `eduPersonAffiliation`           | The type of the user       
+| `eduPersonScopedAffiliation`     | Users permissions. 1-> Studnet, 2->  Professor, 3-> Secretary, 5-> Users Admin, 9-> Admin
+| `eduPersonEntitlement`           | The users field of interest         
 | `eduPersonPrimaryAffiliation`           | The category that the user belongs            
 | `fathersname`           | The name of the father in English
 | `fathersname;lang-el`           | The name of the father in Greek           
