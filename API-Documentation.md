@@ -43,7 +43,8 @@ Methods except `GET` returns status codes:
 ### Announcements
 
 #### Fetching an Announcement:
-###### Auth required : If the announcement is not public it requires authentication otherwise Student permission is required. <br/> Supports: Selecting
+###### Auth required : If the announcement is not public it requires authentication otherwise Student permission is required. <br/> Supports: Selecting 
+ **Scope required**: announcements
 
     GET /announcements/:id
 
@@ -58,6 +59,7 @@ curl -X GET \
 
 #### Fetching all Announcements:
 ###### Auth required : Yes <br/> Permission required : Student member or above. <br/> Supports: Pagination, Filtering, Sorting, Selecting
+ **Scope required**: announcements
 
     GET /announcements
 
@@ -73,7 +75,8 @@ curl -X GET \
 ```
 
 #### Fetching public announcements for rss:
-###### Auth required : Yes <br/> Permission required : Student member or above
+###### Auth required : Yes for privte announcments <br/> Permission required : Student member or above
+ **Scope required**: announcements
 
     GET /announcements/feed/:type/:categoryIDs
 
@@ -106,6 +109,7 @@ curl -X GET \
 
 #### Insert new announcement: 
 ###### Auth required : Yes <br/> Permission required : Staff member or above
+ **Scope required**: edit_announcements
 
     POST /announcements
 
@@ -134,6 +138,7 @@ curl -X POST \
 
 #### Update an announcement:
 ###### Auth required : Yes  <br/> Permission required : Staff member or above.
+ **Scope required**: edit_announcements
 
     PATCH /announcements/:id
 
@@ -163,6 +168,7 @@ curl -X PATCH \
 
 #### Delete an announcement:
 ###### Auth required : Yes <br/> Permission required : Staff member or above.
+ **Scope required**: edit_announcements
 
     DELETE /announcements/:id
 
@@ -182,6 +188,7 @@ curl -X DELETE \
 
 #### Fetching all categories:
 ###### Auth required : Yes <br/> Permission required : Student member or above. <br/> Supports: Pagination, Filtering, Sorting, Selecting
+ **Scope required**: announcements
 
     GET /categories/
 
@@ -213,6 +220,7 @@ curl -X GET \
 
 #### Fetching all categories registration info:
 ###### Auth required : Yes <br/> Permission required : Student member or above. <br/> Supports: Pagination,  Sorting
+ **Scope required**: announcements
 
     GET /categories/isRegistered
 
@@ -222,6 +230,7 @@ Returns all the categories`id with a boolean attribute that represents if regist
 
 #### Update registration to categories:
 ###### Auth required : Yes <br/> Permission required : Student member or above.
+ **Scope required**: announcements
 
     PUT /categories/register
 
@@ -234,6 +243,7 @@ Form data:
 
 #### Insert new category: 
 ###### Auth required : Yes <br/> Permission required : Staff member or above.
+ **Scope required**: edit_announcements
 
     POST /categories
 
@@ -247,6 +257,7 @@ Form data:
 
 #### Update a category: 
 ###### Auth required : Yes <br/> Permission required : Staff member or above.
+ **Scope required**: edit_announcements
 
     POST /categories/:id
 
@@ -262,6 +273,7 @@ Form data:
 
 #### Delete a category:
 ###### Auth required : Yes <br/> Permission required : Staff member or above.
+ **Scope required**: edit_announcements
 
     DELETE /categories/:id
 
@@ -273,6 +285,7 @@ Form data:
 
 #### Download a file:
 ###### Auth required: If the file is public then it requires no authentication otherwise Student permission is required.
+ **Scope required**: announcements
 
     GET /files/:fileId
 
@@ -280,6 +293,7 @@ Returns the [File](#file) data.
 
 #### Download all files attached to announcement:
 ###### Auth required: If the files are public then it requires no authentication otherwise Student permission is required.
+ **Scope required**: announcements
 
     GET /files/:announcementId/downloadAll
 
@@ -287,6 +301,7 @@ Returns a zip of [Files](#file).
 
 #### View a file:
 ###### Auth required: If the files are public then it requires no authentication otherwise Student permission is required.
+ **Scope required**: announcements
 
     GET /files/:fileId/view
 
@@ -294,6 +309,7 @@ Returns the [File](#file) data.
 
 #### Delete a file:
 ###### Auth required : Yes <br/> Permission required : Staff member or above.
+ **Scope required**: edit_announcements
 
     DELETE /files/:fileId
 
@@ -303,6 +319,7 @@ Returns the [File](#file) data.
 
 #### Fetching the Profile:
 ###### Auth required : Yes <br/> Permission required : Student member or above 
+ **Scope required**: profile
 
     GET /profile
 
@@ -310,6 +327,7 @@ Returns the data of the [Profile](#user).
 
 #### Update the profile:
 ###### Auth required : Yes <br/> Permission required : Student member or above
+ **Scope required**: edit_profile
 
     PATCH /profile
 
@@ -333,6 +351,7 @@ Form data:
 
 #### Delete the profile photo:
 ###### Auth required : Yes <br/> Permission required : Student member or above
+ **Scope required**: edit_profile
 
     DELETE /profile/photo
 
@@ -381,6 +400,7 @@ Form data:
 
 #### Change password:
 ###### Auth required : Yes <br/> Permission required : Student member or above
+ **Scope required**: edit_password
 
     POST /user/chpw
 
@@ -393,6 +413,7 @@ Form data:
 
 #### Change mail:
 ###### Auth required : Yes <br/> Permission required : Student member or above
+ **Scope required**: edit_mail
 
     POST /user/chmail
 
