@@ -6,17 +6,17 @@
   - [Categories](#categories)
   - [Files](#files)
   - [Profile](#profile)
-  - [Noty](#noty)
   - [Users](#users)
   - [Groups](#groups)
+  - [Notifications](#notifications)
 
 - [Entities](#entities)
   - [Announcement](#announcement)
   - [Category](#category)
   - [File](#file)
-  - [Noty](#notyentity)
   - [User](#user)
   - [Group](#group)
+  - [Notification](#notification)
 
 ## Notes
 
@@ -355,47 +355,6 @@ Form data:
 
     DELETE /profile/photo
 
-### Noty
-
-#### Fetching a Noty:
-###### Auth required : Yes <br/> Permission required : Student member or above
-
-    GET /noty
-
-Query data:
-
-| Field          | Description                                                       | Required   |
-| -------------- | ----------------------------------------------------------------- | ---------- |
-| `fp` | The signature of the browser                            | yes        |
-
-Returns a [Noty](#notyentity).
-
-#### Enable a Noty:
-###### Auth required : Yes <br/> Permission required : Student member or above
-
-    PATCH /noty
-
-Form data:
-
-| Field          | Description                                                       | Required   |
-| -------------- | ----------------------------------------------------------------- | ---------- |
-| `auth` | ----                            | yes        |
-| `browserFp` | The signature of the browser                            | yes        |
-| `endpoint` | ----                             | yes        |
-| `p256dh` | ----                             | yes        |
-
-#### Disable a Noty:
-###### Auth required : Yes <br/> Permission required : Student member or above
-
-    DELETE /noty
-
-Form data:
-
-| Field          | Description                                                       | Required   |
-| -------------- | ----------------------------------------------------------------- | ---------- |
-| `browserFp` | The signature of the browser                            | no        |
-| `all` | Represents if should disable all noties                            | no        |
-
 ### Users
 
 #### Change password:
@@ -574,16 +533,7 @@ Form data:
 | `title;lang-el`           | The title of the user in Greek                 
 | `profilePhoto`           | The profile photo of the user                 
 | `socialMedia`           | The social media of the user                 
-
-### NotyEntity
-
-| Attribute                | Description                                                                        
-| ------------------------ | ---------------------------------------------------------------------------------- 
-| `_id`           | The id of the noty                                                     
-| `auth`                     | --                                                              
-| `browserFp`               | The signature of the browser                                                      
-| `endpoint`                   | ---                 
-| `p256dh`           | ---                                                      
+                              
 
 ### Group
 
@@ -592,7 +542,19 @@ Form data:
 | `cn`                     | The name of the group                                                              
 | `dn`               | The path of the group                                                       
 | `gidNumber`                   | The group Id                 
-| `objectClass`           | The object classes that the group belongs                                                       
+| `objectClass`           | The object classes that the group belongs           
+
+### Notification
+
+| Attribute                | Description                                                                        
+| ------------------------ | ---------------------------------------------------------------------------------- 
+| `notySub`                     | Ignore this                                                         
+| `_id`                     | The ID of the notification
+| `seen`                   | Indicates if the user seen the notification                
+| `nameEl`           | The name in English of the publisher that triggered the notification                                                
+| `nameEn`           | The name in Greek of the publisher that triggered the notification 
+| `date`           | The date that this notification was created
+| `related`           | The related id of the announcement
 
 ## Examples
 
