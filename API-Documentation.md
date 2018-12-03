@@ -521,7 +521,7 @@ Form data:
 | `givenName;lang-el`           | The name of the user in Greek         
 | `labeledURI`           | The website of the user  
 | `mail`           | The mail of the user
-| `pwdChangedTime`           | The date of the last password change  
+| `pwdChangedTime`           | The date of the last password change (Format: OpenLdap Date Format)  
 | `regsem`           | The semester of the user that has been registered
 | `regyear`           | The year that the user has been registered
 | `secondarymail`           | The secondary email of the user  
