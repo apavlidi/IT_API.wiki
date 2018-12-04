@@ -238,8 +238,11 @@ Form data:
 
 | Field          | Description                                                       | Required   |
 | -------------- | ----------------------------------------------------------------- | ---------- |
-| `categoriesRegistered` | An array of categories`id that are registered                          | yes        |
-| `categoriesNotRegistered` | An array of categories`id that are not registered                            | yes        |
+| `addCat` | An array of categories`id that are registered                          | yes        |
+| `removeCat` | An array of categories`id that are not registered                            | yes        |
+
+> **Note:** Both arrays need to be sent as strings converted with JSON.stringify()
+
 
 #### Insert new category: 
 ###### Auth required : Yes <br/> Permission required : Staff member or above.
