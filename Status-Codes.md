@@ -30,6 +30,10 @@ User : 2000
 * enableNotySub 2051 - 2060
 * disableNotySub: 2061 - 2070
 
+* getAndroidNotySub: 2071- 2075
+* addNotyAndroidSub: 2076- 2080
+* deleteNotyAndroidSub: 2081- 2090
+
 * getInfoFromLdap: 2100 - 2110
 * checkPithiaUserAndCreateEntryDB : 2111 - 2120
 * checkTokenUser: 2121 - 2130
