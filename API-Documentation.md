@@ -468,6 +468,49 @@ Form data:
 | `dn` | The path of the group                          | yes        |
 
 
+### Notifications
+
+#### Fetching all notifications:
+###### Auth required : Yes <br/> Permission required : Student member or above. <br/>
+ **Scope required**: notifications
+
+    GET /notifications/
+
+Returns an array of all [Notifications](#notification).
+
+Param data:
+
+| Field          | Description                                                       | Required   |
+| -------------- | ----------------------------------------------------------------- | ---------- |
+| `limit` | The number of the notifications you need to retrieve                            | no        |
+
+
+Example:
+```
+curl -X GET \
+	 -H "x-access-token: ACCESS_TOKEN" \
+	 -H "Content-Type:application/json" \
+	 api.it.teithe.gr/notifications/
+```
+
+#### Reading all notifications:
+###### Auth required : Yes <br/> Permission required : Student member or above. <br/>
+ **Scope required**: edit_notifications
+
+    POST /notifications/
+
+Returns a 200 status code.
+
+Example:
+```
+curl -X POST \
+	 -H "x-access-token: ACCESS_TOKEN" \
+	 -H "Content-Type:application/json" \
+	 -d '' \
+	 api.it.teithe.gr/notifications/	
+```
+
+
 ## Entities
 
 
