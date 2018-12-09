@@ -594,7 +594,7 @@ curl -X POST \
 
 | Attribute                | Description                                                                        
 | ------------------------ | ---------------------------------------------------------------------------------- 
-| `notySub`                     | Ignore this                                                         
+| `notySub`                     | Ignore this, it will be removed.                                                      
 | `_id`                     | The ID of the notification
 | `seen`                   | Indicates if the user seen the notification                
 | `nameEl`           | The name in English of the publisher that triggered the notification                                                
