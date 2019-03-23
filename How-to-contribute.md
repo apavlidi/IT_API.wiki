@@ -19,7 +19,7 @@ If you decide to fix an issue, please be sure to check the comment thread in cas
 **Before submitting a pull request**, please make sure the following is done:
 *  Run: `npm run standard` in the repository root.<br/>
   If there are errors on code style try to fix them with `npm run standardFix`. If there are still errors try to fix them manually
-*  Run the application to detect any deploying errors
+*  Run the application to detect any deploying errors<br/>
   If there are errors on deploying the application maybe some libraries changed its APIs.
 
 The core team is monitoring for pull requests. We will review your pull request and either merge it, request changes to it, or close it with an explanation
