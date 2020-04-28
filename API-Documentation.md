@@ -550,6 +550,7 @@ curl -X POST \
 
 | Attribute                | Description                                                                        
 | ------------------------ | ---------------------------------------------------------------------------------- 
+| `uid`                     | The username of the user.     
 | `am`                     | The am of the user                                                              
 | `cn`               | The fullname in english                                                      
 | `cn;lang-el`                   | The fullname in Greek                 
